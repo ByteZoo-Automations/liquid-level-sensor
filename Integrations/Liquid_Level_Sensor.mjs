@@ -1,5 +1,5 @@
 import * as exposes from 'zigbee-herdsman-converters/lib/exposes';
-import { binary, deviceEndpoints, enumLookup, numeric, setupConfigureForBinding } from 'zigbee-herdsman-converters/lib/modernExtend';
+import { binary, deviceEndpoints, enumLookup, identify, numeric, setupConfigureForBinding } from 'zigbee-herdsman-converters/lib/modernExtend';
 
 // Constants
 const NUMBER_OF_SENSORS = 4;
@@ -180,6 +180,7 @@ export default {
     ...Object.keys(endpointMapping).map(stemFault),
     levelCalibration,
     stemType,
+    identify(), // Identify button with the option identify_timeout: the built-in LED blinks
     bindings,
   ],
 };

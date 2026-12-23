@@ -11,7 +11,7 @@ The device has two kinds of parts, joined by two-wire cables:
 * Controller: A Waveshare ESP32-C6-Zero module on a small custom circuit board, housed in a 3D-printed box with four stem connectors side by side on one edge. It runs the Zigbee radio and the firmware, and it is powered through its USB-C port from any 5 V USB adapter that supplies at least 0.5 A. The board measures its own supply voltage along with the stems, so the readings stay steady. The box comes in a desk version and a wall-mount version.
 * Stem: A stainless steel float sender of the kind made for the fuel and water tanks of boats, one per container. A float with a magnet slides along a sealed tube and closes the switches inside it one after another, so the electrical resistance between the stem's two wires follows the level. The float is the only moving part, and there are no electronics in the liquid. The stem hangs from the lid on a five-hole flange, and a 12-inch stem reaches almost to the bottom of a 5-gallon bucket.
 
-Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the box, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.0 and revision 1.0 of the circuit board. The design sources of the circuit board and the box and the source code of the firmware are not included.
+Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the box, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.1 and revision 1.1 of the circuit board. The design sources of the circuit board and the box and the source code of the firmware are not included.
 
 ## Features
 
@@ -23,7 +23,7 @@ In your smart home software the Liquid Level Sensor appears as four level sensor
 * Calibration: Two settings, the resistance at the line that should read empty and at the line that should read full, stored on the device. Put the empty line just above the pump and the full line a little below the rim, and the percentage covers exactly the liquid you can use. The calibration applies to all four stems, so use the same stems and containers throughout.
 * Stem type: A choice between the two resistance ranges that float senders come in, American and European.
 
-An indicator LED on the controller blinks until the device has joined a Zigbee network, the `Identify` function of Home Assistant blinks it again when you need to find the right box, and a button on the module pairs the device with a different network when you move it. The calibration and the stem type survive a power cut and a re-pairing.
+An indicator LED on the controller blinks until the device has joined a Zigbee network, the `Identify` function of Home Assistant and Zigbee2MQTT blinks it again when you need to find the right box, and a button on the module pairs the device with a different network when you move it. The calibration and the stem type survive a power cut and a re-pairing.
 
 ## Benefits
 

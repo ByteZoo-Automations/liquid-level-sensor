@@ -101,7 +101,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 * Home Assistant (ZHA): Use the [Liquid_Level_Sensor.py](./Integrations/Liquid_Level_Sensor.py) quirk (quirks v2) in the Zigbee Home Automation integration. Copy the file into the custom quirks folder set with `custom_quirks_path` in the `zha` section of `configuration.yaml`, restart Home Assistant, and then pair the device. The quirk is not needed when the device is connected through Zigbee2MQTT.
 
 > [!NOTE]
-> The external converter is written for Zigbee2MQTT 2.12.1 or later and the quirk for Home Assistant 2026.7 or later. In Home Assistant the entities are named `Liquid level 1` ... `Liquid level 4`, `Raw value 1` ... `Raw value 4`, `Stem fault 1` ... `Stem fault 4`, `Level empty`, `Level full` and `Stem type`, whether the device is connected through ZHA or through Zigbee2MQTT. In the Zigbee2MQTT device page the values appear as `liquid_level_sensor_1` ... `liquid_level_sensor_4`, `raw_value_sensor_1` ... `raw_value_sensor_4`, `stem_fault_sensor_1` ... `stem_fault_sensor_4`, `level_empty`, `level_full` and `stem_type`.
+> The external converter is written for Zigbee2MQTT 2.12.1 or later and the quirk for Home Assistant 2026.7 or later. In Home Assistant the entities are named `Liquid level 1` ... `Liquid level 4`, `Raw value 1` ... `Raw value 4`, `Stem fault 1` ... `Stem fault 4`, `Level empty`, `Level full` and `Stem type`, whether the device is connected through ZHA or through Zigbee2MQTT. In the Zigbee2MQTT device page the values appear as `liquid_level_sensor_1` ... `liquid_level_sensor_4`, `raw_value_sensor_1` ... `raw_value_sensor_4`, `stem_fault_sensor_1` ... `stem_fault_sensor_4`, `level_empty`, `level_full` and `stem_type`, next to an `identify` button.
 
 > [!NOTE]
 > The empty (0%) to full (100%) range is set with the `level_empty` and `level_full` settings (see `Level Calibration`).
@@ -122,7 +122,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 
 * Stem Fault: The stem fault (`stem_fault_sensor_1` ... `stem_fault_sensor_4`) turns on when no stem is connected, when the cable is broken, or when the stem resistance is outside the range of the selected stem type. While it is on, the liquid level keeps its last value and the sensor raw value shows the measured resistance (`9999` when nothing is connected). The stem fault follows the stem with a delay of a few seconds. A connector without a stem always reports a stem fault, so disable the entities of unused connectors in Home Assistant.
 
-* Identify: `Identify` from Home Assistant (ZHA) blinks the built-in LED for the requested time.
+* Identify: `Identify` from Zigbee2MQTT or Home Assistant blinks the built-in LED for the requested time.
 
 > [!NOTE]
 > The device is a Zigbee router: it relays traffic for other devices and should stay plugged in.
